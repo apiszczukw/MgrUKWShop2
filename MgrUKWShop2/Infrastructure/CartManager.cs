@@ -59,7 +59,29 @@ namespace MgrUKWShop2.Infrastructure
 
         public int RemoveFromCart(ISession session, int id)
         {
-            throw new NotImplementedException();
+            var cart = GetItems(session);
+
+            var thisFilm = cart.Find(f => f.Film.Id == id);
+
+            int quantity = 0;
+
+            if (thisFilm == null) return quantity;
+
+            if(thisFilm.Quantity > 1)
+            {
+                thisFilm.Quantity--;
+                thisFilm.Value -= thisFilm.Film.Price;
+
+                quantity = thisFilm.Quantity;
+            }
+            else
+            {
+                cart.Remove(thisFilm);
+            }
+
+            SessionHelper.SerilizeToJson(session, Consts.CartSessionKey, cart);
+
+            return quantity;
         }
     }
 }

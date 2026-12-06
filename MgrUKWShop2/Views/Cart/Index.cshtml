@@ -70,7 +70,7 @@
                 </div>
                 <div class="d-flex align-items-center gap-3">
                     <span class="fw-semibold">@cartItem.Value zł</span>
-                    <button type="button" class="btn-remove" title="Usuń produkt" aria-label="Usuń produkt">
+                    <button type="button" class="btn-remove" title="Usuń produkt" aria-label="Usuń produkt" onclick="location.href=@Url.Action("RemoveFromCart", "Cart", new { cartItem.Film.Id })">
                         Usuń
                     </button>
                 </div>

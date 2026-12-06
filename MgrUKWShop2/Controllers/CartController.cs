@@ -1,5 +1,6 @@
 ﻿using MgrUKWShop2.DAL;
 using MgrUKWShop2.Infrastructure;
+using MgrUKWShop2.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace MgrUKWShop2.Controllers
@@ -30,6 +31,19 @@ namespace MgrUKWShop2.Controllers
             cartManager.AddToCart(HttpContext.Session, id, db);
 
             return RedirectToAction("Index");
+        }
+
+        public IActionResult RemoveFromCart(int id)
+        {
+            var model = new RemoveItemViewModel
+            {
+                itemId = id,
+                itemQuantity = cartManager.RemoveFromCart(HttpContext.Session, id),
+                cartValue = cartManager.GetCartValue(HttpContext.Session)
+            };
+
+
+            return Json(model);
         }
     }
 }
