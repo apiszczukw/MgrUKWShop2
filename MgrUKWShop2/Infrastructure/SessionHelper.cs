@@ -14,7 +14,7 @@ namespace MgrUKWShop2.Infrastructure
         {
             var value = session.GetString(key);
 
-            return value == null ? default(T) : JsonSerializer.Deserialize<T>(key);
+            return value == null ? default(T) : JsonSerializer.Deserialize<T>(value);
         }
 
     }

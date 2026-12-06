@@ -6,7 +6,34 @@ namespace MgrUKWShop2.Infrastructure
     {
         public void AddToCart(ISession session, int filmId, FilmsContext db)
         {
-            throw new NotImplementedException();
+            var cart = GetItems(session);
+
+            var thisFilm = cart.Find(f => f.Film.Id == filmId);
+
+            if(thisFilm != null)
+            {
+                thisFilm.Quantity++;
+                thisFilm.Value = thisFilm.Quantity * thisFilm.Film.Price;
+            }
+            else
+            {
+                var newCartItem = db.Films.Where(f => f.Id == filmId).SingleOrDefault();
+
+                if(newCartItem != null)
+                {
+                    var cartItem = new CartItem
+                    {
+                        Film = newCartItem,
+                        Quantity = 1,
+                        Value = newCartItem.Price
+                    };
+
+                    cart.Add(cartItem);
+                }
+            }
+
+
+            SessionHelper.SerilizeToJson(session, Consts.CartSessionKey, cart);
         }
 
         public int GetCartQuantity(ISession session)
