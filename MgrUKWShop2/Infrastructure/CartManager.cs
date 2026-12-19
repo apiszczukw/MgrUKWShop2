@@ -57,7 +57,7 @@ namespace MgrUKWShop2.Infrastructure
             return cart;
         }
 
-        public int RemoveFromCart(ISession session, int id)
+        public (int, decimal) RemoveFromCart(ISession session, int id)
         {
             var cart = GetItems(session);
 
@@ -65,7 +65,7 @@ namespace MgrUKWShop2.Infrastructure
 
             int quantity = 0;
 
-            if (thisFilm == null) return quantity;
+            if (thisFilm == null) return (quantity, 0);
 
             if(thisFilm.Quantity > 1)
             {
@@ -81,7 +81,7 @@ namespace MgrUKWShop2.Infrastructure
 
             SessionHelper.SerilizeToJson(session, Consts.CartSessionKey, cart);
 
-            return quantity;
+            return (quantity, thisFilm.Value);
         }
     }
 }

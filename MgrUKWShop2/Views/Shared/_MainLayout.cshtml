@@ -67,29 +67,7 @@
 
 <body>
 
-    <!-- Nagłówek -->
-    <nav class="navbar navbar-dark bg-dark">
-        <div class="container">
-            <a class="navbar-brand" href="#">MyShop</a>
-            <span class="text-white">🛒 Koszyk</span>
-        </div>
-    </nav>
-
-    <!-- Menu kategorii -->
-    <nav class="category-nav">
-        <div class="container">
-            <ul class="nav justify-content-center py-2">
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Wszystkie</a>
-                </li>
-
-
-                @(await Component.InvokeAsync("Menu"))
-
-               
-            </ul>
-        </div>
-    </nav>
+    @(await Component.InvokeAsync("Menu"))
 
     <!-- Produkty -->
     <main class="container py-5">
@@ -106,5 +84,8 @@
         </p>
     </footer>
 
+
+
+    @RenderSection("Scripts",false)
 </body>
 </html>
