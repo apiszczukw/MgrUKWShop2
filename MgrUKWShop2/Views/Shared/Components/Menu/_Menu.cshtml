@@ -1,61 +1,11 @@
 ﻿@model IEnumerable<Category>
 
-@section Styles
-{
-    <style>
-    body {
-        background-color: #f8f9fa;
-    }
-
-    .navbar-brand {
-        font-weight: bold;
-        font-size: 1.5rem;
-    }
-
-    .category-nav {
-        background-color: white;
-        border-bottom: 1px solid #dee2e6;
-    }
-
-        .category-nav .nav-link {
-            color: #495057;
-            font-weight: 500;
-        }
-
-            .category-nav .nav-link:hover {
-                color: #0d6efd;
-            }
-
-    .product-card {
-        border: none;
-        border-radius: 12px;
-        overflow: hidden;
-        height: 100%;
-        transition: transform 0.2s;
-    }
-
-        .product-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .product-card img {
-            height: 200px;
-            object-fit: cover;
-        }
-
-    .product-price {
-        font-size: 1.25rem;
-        font-weight: bold;
-        color: #198754;
-    }
-    </style>
-}
 
 <!-- Nagłówek -->
 <nav class="navbar navbar-dark bg-dark">
     <div class="container">
         <a class="navbar-brand" href="#">MyShop</a>
-        <span class="text-white"><a href="@Url.Action("Index", "Cart")>🛒 Koszyk (@ViewBag.CartQuantity)</a></span>
+        <span class="text-white"><a style="text-decoration: none;" href="@Url.Action("Index", "Cart")">🛒 Koszyk (@ViewBag.CartQuantity)</a></span>
     </div>
 </nav>
 
